@@ -2,14 +2,34 @@ package com.generated.ldesportsbar.service;
 
 import java.util.List;
 import org.springframework.stereotype.Service;
+import com.generated.ldesportsbar.mapper.OperationRecordMapper;
 import com.generated.ldesportsbar.model.FeatureItem;
 import com.generated.ldesportsbar.model.KpiItem;
 import com.generated.ldesportsbar.model.OperationRecord;
 import com.generated.ldesportsbar.model.OverviewResponse;
+import com.generated.ldesportsbar.model.tournament.dto.TournamentStatsResponse;
+import com.generated.ldesportsbar.service.tournament.TournamentService;
 
 @Service
 public class OverviewService {
+  private final TournamentService tournamentService;
+  private final OperationRecordMapper operationRecordMapper;
+
+  public OverviewService(TournamentService tournamentService, OperationRecordMapper operationRecordMapper) {
+    this.tournamentService = tournamentService;
+    this.operationRecordMapper = operationRecordMapper;
+  }
+
   public OverviewResponse getOverview() {
+    TournamentStatsResponse stats = tournamentService.getStats();
+    String tournamentMetric = String.format("%d 赛事 / %d 报名 / %d 战队",
+        stats.getTotalTournaments(), stats.getTotalRegistrations(), stats.getTotalTeams());
+
+    List<OperationRecord> records = operationRecordMapper.findAll();
+    if (records.isEmpty()) {
+      records = getDefaultRecords();
+    }
+
     return new OverviewResponse(
       "电竞馆上机管理系统",
       "ldesportsbar",
@@ -18,16 +38,22 @@ public class OverviewService {
         new FeatureItem(2, "会员充值与时长包", "会员账户支持充值余额，购买时长包（如10小时/30小时/月卡），消费时优先扣除时长包余额，不足时扣余额。", "排期中", "31 单"),
         new FeatureItem(3, "机位预约与续费", "会员可提前预约指定机位和时段，到店扫码开机，使用过程中可续费延长上机时间，快到期前提醒续费。", "巡检中", "10 项"),
         new FeatureItem(4, "上机时长排行榜", "记录会员累计上机时长，生成日/周/月排行榜，激励高频玩家，支持按游戏类型分类统计。", "优化中", "4 级"),
-        new FeatureItem(5, "赛事报名与战队管理", "门店发布电竞赛事（如LOL/CSGO/王者荣耀），玩家以个人或战队形式报名，系统自动抽签分组，记录比赛结果和战绩。", "可导出", "28 条")),
+        new FeatureItem(5, "赛事报名与战队管理", "门店发布电竞赛事（如LOL/CSGO/王者荣耀），玩家以个人或战队形式报名，系统自动抽签分组，记录比赛结果和战绩。", "可用", tournamentMetric)),
       List.of(new KpiItem("今日处理", "106", "+12%", "primary"),
         new KpiItem("预约/订单", "43", "+8%", "warm"),
         new KpiItem("履约率", "91%", "+3%", "cool"),
-        new KpiItem("待处理", "10", "需跟进", "neutral")),
-      List.of(new OperationRecord("ldesportsbar-1", "机位/包厢实时状态看板", "运营组", "已上线", "88%", "高"),
-        new OperationRecord("ldesportsbar-2", "会员充值与时长包", "管理员", "排期中", "31 单", "中"),
-        new OperationRecord("ldesportsbar-3", "机位预约与续费", "服务台", "巡检中", "10 项", "低"),
-        new OperationRecord("ldesportsbar-4", "上机时长排行榜", "财务组", "优化中", "4 级", "高"),
-        new OperationRecord("ldesportsbar-5", "赛事报名与战队管理", "审核组", "可导出", "28 条", "中"))
+        new KpiItem("赛事进行中", String.valueOf(stats.getOngoingTournaments()), "进行中", "primary")),
+      records
+    );
+  }
+
+  private List<OperationRecord> getDefaultRecords() {
+    return List.of(
+      new OperationRecord("ldesportsbar-1", "机位/包厢实时状态看板", "运营组", "已上线", "88%", "高"),
+      new OperationRecord("ldesportsbar-2", "会员充值与时长包", "管理员", "排期中", "31 单", "中"),
+      new OperationRecord("ldesportsbar-3", "机位预约与续费", "服务台", "巡检中", "10 项", "低"),
+      new OperationRecord("ldesportsbar-4", "上机时长排行榜", "财务组", "优化中", "4 级", "高"),
+      new OperationRecord("ldesportsbar-5", "赛事报名与战队管理", "审核组", "可用", "0 赛事 / 0 报名 / 0 战队", "中")
     );
   }
 }

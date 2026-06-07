@@ -32,6 +32,41 @@ body {
   border-bottom: 1px solid color-mix(in srgb, #162423 12%, transparent);
 }
 
+.tabbar {
+  display: flex;
+  gap: 4px;
+  padding: 8px clamp(20px, 4vw, 56px);
+  background: color-mix(in srgb, #f1f8f6 86%, white 14%);
+  border-bottom: 1px solid color-mix(in srgb, #162423 10%, transparent);
+  overflow-x: auto;
+}
+
+.tab-link {
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: color-mix(in srgb, #162423 70%, transparent);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.tab-link:hover {
+  background: color-mix(in srgb, #1b7f82 8%, transparent);
+  color: #1b7f82;
+}
+
+.tab-link.active {
+  background: #1b7f82;
+  color: white;
+}
+
+.placeholder-page {
+  padding: 60px 0;
+}
+
 .brand-code {
   font-size: 12px;
   text-transform: uppercase;

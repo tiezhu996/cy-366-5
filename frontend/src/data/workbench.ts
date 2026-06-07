@@ -33,8 +33,8 @@ export const localFeatures: FeatureItem[] = [
     "id": 5,
     "title": "赛事报名与战队管理",
     "description": "门店发布电竞赛事（如LOL/CSGO/王者荣耀），玩家以个人或战队形式报名，系统自动抽签分组，记录比赛结果和战绩。",
-    "status": "可导出",
-    "metric": "28 条"
+    "status": "可用",
+    "metric": "0 赛事 / 0 报名 / 0 战队"
   }
 ];
 
@@ -102,8 +102,8 @@ export const operationRecords: OperationRecord[] = [
     "key": "ldesportsbar-5",
     "name": "赛事报名与战队管理",
     "owner": "审核组",
-    "status": "可导出",
-    "metric": "28 条",
+    "status": "可用",
+    "metric": "0 赛事 / 0 报名 / 0 战队",
     "priority": "中"
   }
 ];
